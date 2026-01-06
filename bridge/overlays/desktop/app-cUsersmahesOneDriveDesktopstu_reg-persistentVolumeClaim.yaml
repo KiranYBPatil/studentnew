@@ -1,0 +1,9 @@
+#! app-c:\Users\mahes\OneDrive\Desktop\stu_reg-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: app-c--users-mahes-onedrive-desktop-stu-reg
+    namespace: stu-reg
+spec:
+    storageClassName: "hostpath" # see docker/desktop-storage-provisioner

@@ -1,0 +1,18 @@
+#! prometheus-c:\Users\mahes\OneDrive\Desktop\stu_reg\prometheus.yml-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: prometheus-c--users-mahes-onedrive-desktop-stu-reg-prometheus-yml
+    namespace: stu-reg
+    labels:
+        com.docker.compose.service: prometheus
+        com.docker.compose.volume: c:\Users\mahes\OneDrive\Desktop\stu_reg\prometheus.yml
+spec:
+    accessModes:
+        # TODO would need to check which services use this volume
+        - ReadOnlyMany
+    volumeMode: Filesystem
+    resources:
+        requests:
+            storage: 100Mi

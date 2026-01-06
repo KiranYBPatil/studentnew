@@ -1,0 +1,44 @@
+#! app-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: app
+    namespace: stu-reg
+    labels:
+        com.docker.compose.project: stu_reg
+        com.docker.compose.service: app
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: stu_reg
+            com.docker.compose.service: app
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: stu_reg
+                com.docker.compose.service: app
+                com.docker.compose.network.app-network: "true"
+        spec:
+            containers:
+                - name: app
+                  image: stu_reg-app
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: MONGO_URL
+                      value: "mongodb://mongo:27017/student-registration"
+                    - name: NODE_ENV
+                      value: "development"
+                  ports:
+                    - name: app-3000
+                      containerPort: 3000
+                  volumeMounts:
+                    - name: usr-src-app
+                      mountPath: /usr/src/app
+            volumes:
+                - name: usr-src-app
+                  hostPath:
+                    path: c:\Users\mahes\OneDrive\Desktop\stu_reg

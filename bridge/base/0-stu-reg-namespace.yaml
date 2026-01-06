@@ -1,0 +1,8 @@
+#! 0-stu-reg-namespace.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Namespace
+metadata:
+    name: stu-reg
+    labels:
+        com.docker.compose.project: stu_reg

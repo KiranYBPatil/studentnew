@@ -1,0 +1,25 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-stu-reg-namespace.yaml
+    - app-c:\Users\mahes\OneDrive\Desktop\stu_reg-persistentVolumeClaim.yaml
+    - app-deployment.yaml
+    - app-expose.yaml
+    - app-network-network-policy.yaml
+    - app-service.yaml
+    - cadvisor-deployment.yaml
+    - cadvisor-expose.yaml
+    - cadvisor-service.yaml
+    - grafana-deployment.yaml
+    - grafana-expose.yaml
+    - grafana-service.yaml
+    - mongo-deployment.yaml
+    - mongo-expose.yaml
+    - mongo-mongo_data-persistentVolumeClaim.yaml
+    - mongo-service.yaml
+    - prometheus-c:\Users\mahes\OneDrive\Desktop\stu_reg\prometheus.yml-persistentVolumeClaim.yaml
+    - prometheus-deployment.yaml
+    - prometheus-expose.yaml
+    - prometheus-service.yaml

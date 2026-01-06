@@ -1,0 +1,9 @@
+#! prometheus-c:\Users\mahes\OneDrive\Desktop\stu_reg\prometheus.yml-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: prometheus-c--users-mahes-onedrive-desktop-stu-reg-prometheus-yml
+    namespace: stu-reg
+spec:
+    storageClassName: "hostpath" # see docker/desktop-storage-provisioner
