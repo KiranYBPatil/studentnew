@@ -6,34 +6,35 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - .:/usr/src/app         # Add this volume for live code changes (optional but recommended)
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
     environment:
-      - NODE_ENV=development   # Add this environment variable (optional but recommended)
-      - MONGO_URL=mongodb://mongo:27017/student-registration  # Fixed to match server.js
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/student-registration
     depends_on:
       - mongo
     networks:
       - app-network
 
   mongo:
-    image: mongo:latest        # Changed image to 'latest' to align with experiment (optional)
+    image: mongo:latest
     ports:
-      - "27017:27017"
+      - "27018:27017"
     volumes:
       - mongo_data:/data/db
     networks:
       - app-network
 
-  prometheus: # <<< ADD THIS SERVICE
+  prometheus:
     image: prom/prometheus:latest
     volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro # You need a prometheus.yml file in your project folder
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
     ports:
       - "9095:9090"
     networks:
       - app-network
 
-  grafana: # <<< ADD THIS SERVICE
+  grafana:
     image: grafana/grafana:10.0.3
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
@@ -43,6 +44,8 @@ services:
       - app-network
     depends_on:
       - prometheus
+    volumes:
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
@@ -57,8 +60,7 @@ services:
       - app-network
 
 volumes:
-  mongo_data: # <<< Keep this volume
-  # mongodb_data: # If you used this name in the original experiment, use it here instead of mongo_data
+  mongo_data:
 
-networks: # <<< ADD THIS NETWORK DEFINITION
+networks:
   app-network:
